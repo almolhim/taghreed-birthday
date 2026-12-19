@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا تغريد! ✨</title>
+    <!-- استيراد خط عربي حديث وأنيق (Tajawal و Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة قصاصات الورق الاحتفالية (Confetti) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ===== إعدادات الخطوط والألوان العامة (باستيل ناعم + حيوي) ===== */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #f3e8ff 45%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a044e;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* ===== خلفية الجزيئات والقلوب والنجوم العائمة ===== */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0.45;
+            animation: floatUp var(--duration, 12s) linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ===== تأثير الزجاج المضيء (Soft Glassmorphism) ===== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 45px rgba(190, 24, 93, 0.12), 0 4px 12px rgba(139, 92, 246, 0.08);
+        }
+
+        /* ===== إطار البولارويد للصورة ===== */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 28px 12px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(131, 24, 67, 0.15);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.04) !important;
+            box-shadow: 0 20px 40px rgba(131, 24, 67, 0.25);
+        }
+
+        /* ===== انتقالات الشاشات ===== */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ===== شريط معادل الصوت المتحرك ===== */
+        .eq-bar {
+            width: 3px;
+            background: #be185d;
+            border-radius: 3px;
+            animation: eqPulse 0.8s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .paused .eq-bar {
+            animation: none;
+            height: 4px !important;
+        }
+        @keyframes eqPulse {
+            0% { height: 5px; }
+            100% { height: 18px; }
+        }
+
+        /* ===== تصميم ظرف الرسالة ثلاثي الأبعاد ===== */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope {
+            position: relative;
+            width: 290px;
+            height: 195px;
+            background: linear-gradient(145deg, #f472b6, #db2777);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(219, 39, 119, 0.3);
+            transition: transform 0.4s ease;
+        }
+        .envelope:hover {
+            transform: scale(1.04);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 145px solid transparent;
+            border-right: 145px solid transparent;
+            border-top: 105px solid #ec4899;
+            transform-origin: top;
+            transition: transform 0.65s ease;
+            z-index: 3;
+            border-radius: 12px 12px 0 0;
+        }
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(145deg, #fbbf24, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+            z-index: 4;
+            transition: opacity 0.3s ease;
+            font-size: 20px;
+        }
+        .envelope.open .wax-seal {
+            opacity: 0;
+        }
+
+        /* ===== بطاقات الأمنيات القابلة للقلب (3D Flip Cards) ===== */
+        .flip-card {
+            perspective: 1000px;
+            height: 150px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(190, 24, 93, 0.12);
+        }
+        .flip-front {
+            background: linear-gradient(135deg, #f9a8d4, #d8b4fe);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+        .flip-back {
+            background: #ffffff;
+            color: #701a75;
+            transform: rotateY(180deg);
+            border: 2px solid #f472b6;
+        }
+
+        /* ===== لعبة البالونات ===== */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 64px;
+            height: 78px;
+            border-radius: 50% 50% 45% 45%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: inset -8px -8px 16px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.1);
+            animation: balloonRise var(--speed, 7s) linear forwards;
+            transition: transform 0.15s ease;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            width: 2px;
+            height: 20px;
+            background: rgba(0,0,0,0.2);
+        }
+        .balloon:hover {
+            transform: scale(1.1);
+        }
+        @keyframes balloonRise {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-220px) translateX(18px); }
+            100% { transform: translateY(-500px) translateX(-18px); }
+        }
+
+        /* ===== تصميم الكيكة والشموع والدخان ===== */
+        .cake-container {
+            position: relative;
+            width: 240px;
+            height: 200px;
+            margin: 0 auto;
+        }
+        .cake-plate {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 240px;
+            height: 16px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .cake-base {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 200px;
+            height: 72px;
+            background: linear-gradient(to right, #fbcfe8, #f472b6, #fbcfe8);
+            border-radius: 18px 18px 10px 10px;
+            box-shadow: inset 0 -6px 10px rgba(190, 24, 93, 0.18);
+        }
+        .cake-top-layer {
+            position: absolute;
+            bottom: 76px;
+            left: 45px;
+            width: 150px;
+            height: 58px;
+            background: linear-gradient(to right, #e9d5ff, #c084fc, #e9d5ff);
+            border-radius: 16px 16px 8px 8px;
+            box-shadow: inset 0 -4px 8px rgba(107, 33, 168, 0.15);
+        }
+        .frosting {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 18px;
+            background: #fffbeb;
+            border-radius: 16px 16px 22px 22px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+        .candle {
+            position: absolute;
+            bottom: 132px;
+            width: 14px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fde68a, #fde68a 5px, #f472b6 5px, #f472b6 10px);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .candle-1 { left: 72px; }
+        .candle-2 { left: 113px; height: 48px; }
+        .candle-3 { left: 154px; }
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 20px;
+            background: radial-gradient(circle, #ffffff 10%, #fde047 50%, #f97316 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 16px #f59e0b, 0 0 28px #fde047;
+            animation: flicker 0.15s infinite alternate;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .flame.off {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+        .smoke {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(100, 116, 139, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke.puff {
+            animation: smokeRise 1s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.7; }
+            100% { transform: translate(-50%, -45px) scale(2.4); opacity: 0; }
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+        }
+
+        /* ===== حركة اهتزاز عند إدخال رقم خاطئ ===== */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.3s ease-in-out 2;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 pb-24 relative">
+
+    <!-- خلفية الجزيئات العائمة -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- مشغل الموسيقى العائم (يعمل مع ملف song.mp3) -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" onclick="toggleMusic()" class="fixed bottom-5 left-5 z-50 glass-card px-4 py-2.5 rounded-full flex items-center gap-2 text-pink-700 font-bold hover:scale-105 transition shadow-lg paused" title="تشغيل/إيقاف الموسيقى">
+        <span id="musicIcon" class="text-base">🎵</span>
+        <span id="musicText" class="text-xs">تشغيل الموسيقى</span>
+    </button>
+
+    <!-- أزرار التحكم العلوية (العودة للقائمة / قفل الموقع) -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="backHomeBtn" onclick="goToScreen('screen-hub')" class="hidden glass-card px-4 py-2 rounded-full text-pink-700 font-bold text-sm flex items-center gap-2 hover:bg-white transition shadow-md">
+            <span>🏠</span>
+            <span>القائمة الرئيسية</span>
+        </button>
+        <button id="lockSiteBtn" onclick="lockSite()" class="hidden glass-card px-4 py-2 rounded-full text-purple-700 font-bold text-sm flex items-center gap-2 hover:bg-white transition shadow-md" title="إغلاق الموقع والعودة لشاشة القفل">
+            <span>🔒</span>
+            <span>قفل الموقع</span>
+        </button>
+    </div>
+
+    <!-- حاوية المحتوى الرئيسية -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto mt-8 sm:mt-4">
+
+        <!-- ================= 1. شاشة القفل (دلع: تغريدو - رمز: 2007) ================= -->
+        <section id="screen-lock" class="screen active flex-col md:flex-row items-center justify-center gap-8 w-full">
+            <!-- بطاقة البولارويد الجانبية (cake.jpg) -->
+            <div class="polaroid w-64 sm:w-72 text-center shrink-0 -rotate-3">
+                <div class="overflow-hidden rounded-lg bg-gradient-to-br from-pink-200 via-purple-200 to-amber-100 h-60 flex flex-col items-center justify-center">
+                    <img src="cake.jpg" alt="صورة عيد الميلاد" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden flex-col items-center justify-center p-4 text-pink-700">
+                        <span class="text-6xl mb-2">🎂</span>
+                        <span class="font-bold text-lg">Happy 19th Birthday!</span>
+                    </div>
+                </div>
+                <p class="text-pink-800 font-bold mt-4 text-lg font-amiri">19 ديسمبر 2007</p>
+                <p class="text-purple-600/80 text-xs mt-1">اليوم المميز جداً ✨</p>
+            </div>
+
+            <!-- لوحة الأرقام -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-sm text-center">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-tr from-pink-400 to-purple-400 flex items-center justify-center text-white text-2xl shadow-md">
+                    🔒
+                </div>
+                <h1 class="text-2xl font-extrabold text-pink-700 mb-1">عيد ميلاد سعيد يا تغريدو ✨</h1>
+                <p class="text-sm text-purple-700/80 mb-4">أدخلي رمز الدخول السري لفتح المفاجآت</p>
+
+                <!-- نقاط عرض الرمز -->
+                <div id="pinDots" class="flex justify-center gap-4 mb-5">
+                    <div class="w-4 h-4 rounded-full border-2 border-pink-400 transition-all"></div>
+                    <div class="w-4 h-4 rounded-full border-2 border-pink-400 transition-all"></div>
+                    <div class="w-4 h-4 rounded-full border-2 border-pink-400 transition-all"></div>
+                    <div class="w-4 h-4 rounded-full border-2 border-pink-400 transition-all"></div>
+                </div>
+
+                <!-- أزرار الأرقام -->
+                <div class="grid grid-cols-3 gap-3" dir="ltr">
+                    <button onclick="enterPin('1')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">1</button>
+                    <button onclick="enterPin('2')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">2</button>
+                    <button onclick="enterPin('3')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">3</button>
+                    <button onclick="enterPin('4')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">4</button>
+                    <button onclick="enterPin('5')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">5</button>
+                    <button onclick="enterPin('6')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">6</button>
+                    <button onclick="enterPin('7')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">7</button>
+                    <button onclick="enterPin('8')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">8</button>
+                    <button onclick="enterPin('9')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">9</button>
+                    <button onclick="clearPin()" class="h-14 rounded-2xl bg-pink-200/70 hover:bg-pink-300 text-pink-900 text-sm font-bold transition active:scale-95">مسح</button>
+                    <button onclick="enterPin('0')" class="h-14 rounded-2xl bg-white/80 hover:bg-pink-100 text-pink-800 text-xl font-bold shadow-sm transition active:scale-95">0</button>
+                    <button onclick="deletePin()" class="h-14 rounded-2xl bg-purple-200/70 hover:bg-purple-300 text-purple-900 text-lg font-bold transition active:scale-95">⌫</button>
+                </div>
+
+                <!-- زر التلميح -->
+                <div class="mt-4 flex flex-col items-center">
+                    <button onclick="toggleHint()" class="text-xs font-bold text-purple-600 hover:text-pink-600 underline">
+                        تلميح؟
+                    </button>
+                    <p id="hintText" class="hidden text-xs text-pink-600 font-bold mt-1 bg-pink-100/80 px-3 py-1 rounded-full">سنة ميلادك 🎀</p>
+                    <p id="pinError" class="text-rose-600 text-xs font-bold mt-2 h-4"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. القائمة الرئيسية الحيوية (Interactive Hub) ================= -->
+        <section id="screen-hub" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full text-center">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs sm:text-sm font-bold shadow-md mb-3 animate-bounce">
+                    19 سنة! 🎂✨
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-pink-700 mb-2">لوحة الهدايا والمفاجآت</h2>
+                <p class="text-purple-700/80 text-sm sm:text-base mb-8">كل زر هنا يخفي لكِ مفاجأة حلوة.. استكشفيها كلها على راحتك! 💕</p>
+
+                <!-- شبكة الأزرار التفاعلية (7 أزرار غنية) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button onclick="goToScreen('screen-question')" class="group p-5 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 hover:from-pink-200 hover:to-rose-200 border border-pink-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">😜</div>
+                        <div>
+                            <h3 class="font-bold text-pink-800 text-lg">تحدي نعم / لا</h3>
+                            <p class="text-xs text-pink-600/80">تحدي لطيف لـ توتو</p>
+                        </div>
+                    </button>
+
+                    <button onclick="goToScreen('screen-envelope')" class="group p-5 rounded-2xl bg-gradient-to-br from-purple-100 to-fuchsia-100 hover:from-purple-200 hover:to-fuchsia-200 border border-purple-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">💌</div>
+                        <div>
+                            <h3 class="font-bold text-purple-800 text-lg">افتحي الرسالة</h3>
+                            <p class="text-xs text-purple-600/80">كلام من القلب لـ تغريد</p>
+                        </div>
+                    </button>
+
+                    <button onclick="goToScreen('screen-album')" class="group p-5 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 border border-amber-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">📸</div>
+                        <div>
+                            <h3 class="font-bold text-amber-800 text-lg">ألبوم الذكريات</h3>
+                            <p class="text-xs text-amber-700/80">لقطات مميزة وإطارات حلوة</p>
+                        </div>
+                    </button>
+
+                    <button onclick="startBalloonGame()" class="group p-5 rounded-2xl bg-gradient-to-br from-sky-100 to-cyan-100 hover:from-sky-200 hover:to-cyan-200 border border-sky-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">🎈</div>
+                        <div>
+                            <h3 class="font-bold text-sky-800 text-lg">فجّري البالونات</h3>
+                            <p class="text-xs text-sky-700/80">لعبة تفاعلية سريعة</p>
+                        </div>
+                    </button>
+
+                    <button onclick="goToScreen('screen-cards')" class="group p-5 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 hover:from-emerald-200 hover:to-teal-200 border border-emerald-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">🎴</div>
+                        <div>
+                            <h3 class="font-bold text-emerald-800 text-lg">بطاقات الحظ</h3>
+                            <p class="text-xs text-emerald-700/80">رسائل قصيرة وهدايا رقمية</p>
+                        </div>
+                    </button>
+
+                    <button onclick="goToScreen('screen-cake')" class="group p-5 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 hover:from-rose-200 hover:to-amber-200 border border-rose-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 text-right flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition">🎂</div>
+                        <div>
+                            <h3 class="font-bold text-rose-800 text-lg">كيكة العيد</h3>
+                            <p class="text-xs text-rose-700/80">أطفئي الشموع يا توته</p>
+                        </div>
+                    </button>
+
+                    <button onclick="goToScreen('screen-counter')" class="sm:col-span-2 lg:col-span-3 group p-5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 text-white shadow-md hover:shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                        <span class="text-2xl group-hover:rotate-12 transition">⏳</span>
+                        <span class="font-bold text-lg">عدّاد عمرك المباشر (منذ 19 ديسمبر 2007)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. شاشة تحدي نعم / لا (دلع: توتو) ================= -->
+        <section id="screen-question" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 w-full max-w-lg text-center relative overflow-hidden">
+                <div class="text-5xl mb-4 animate-bounce">🎁</div>
+                <h2 id="yesNoQuestion" class="text-2xl sm:text-3xl font-extrabold text-pink-700 mb-3 leading-relaxed">
+                    يا توتو، مستعدة تشوفي مفاجأتك الحلوة؟
+                </h2>
+                <p id="yesNoSub" class="text-purple-700/80 mb-8 text-sm sm:text-base">فكري كويس قبل ما تضغطي 😉</p>
+
+                <!-- منطقة الأزرار -->
+                <div id="btnArea" class="flex flex-wrap items-center justify-center gap-4 min-h-[130px] relative">
+                    <button id="yesBtn" onclick="handleYesClick()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-lg shadow-lg shadow-pink-500/30 hover:shadow-pink-500/50 transition-all duration-300 z-10">
+                        نعم 💕
+                    </button>
+                    <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()" class="px-6 py-3 rounded-full bg-white text-pink-700 font-bold text-base border-2 border-pink-200 shadow-sm transition-all duration-200">
+                        لا 🙄
+                    </button>
+                </div>
+
+                <p id="noMessage" class="text-purple-700 font-bold mt-4 min-h-[24px] text-sm sm:text-base"></p>
+            </div>
+        </section>
+
+        <!-- ================= 4. شاشة ظرف الرسالة (الاسم: تغريد) ================= -->
+        <section id="screen-envelope" class="screen flex-col items-center justify-center w-full">
+            <!-- حالة الظرف المغلق -->
+            <div id="envelopeBox" class="flex flex-col items-center text-center">
+                <p class="text-pink-700 font-bold text-lg mb-6 animate-pulse">اضغطي على الظرف لفتح رسالتك 💌</p>
+                <div class="envelope-wrapper" onclick="openEnvelope()">
+                    <div class="envelope" id="envelopeAnim">
+                        <div class="envelope-flap"></div>
+                        <div class="wax-seal">❤️</div>
+                        <div class="absolute inset-0 flex items-end justify-center pb-5 text-white font-bold text-sm">
+                            إلى: تغريد
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى الرسالة بعد الفتح (نص فقط بدون خانات صور إضافية) -->
+            <div id="letterContent" class="hidden glass-card rounded-3xl p-6 sm:p-10 w-full max-w-2xl text-center relative overflow-hidden">
+                <h2 class="font-amiri text-3xl sm:text-4xl text-pink-700 mb-4">كل عام وأنتِ بألف خير يا تغريد ✨</h2>
+                <div class="text-purple-950/90 leading-loose text-base sm:text-lg space-y-4 mb-8 text-right sm:text-center px-2">
+                    <p>اليوم، 19 ديسمبر، تكملين عامك التاسع عشر.. 19 عاماً من اللطف والروح الجميلة التي تضيف بهجة لأي مكان، حتى وإن كانت المسافة بيننا شاشة.</p>
+                    <p>أحياناً نلتقي بأشخاص عبر الإنترنت فيصبحون من أجمل الصدف، وأنتِ بالتأكيد واحدة منهم! أتمنى لكِ في سنتك الجديدة أياماً تشبه نقاء قلبك، ونجاحاً يملأ دربك، وراحة بال لا تنتهي، وأحلاماً تتحقق واحدة تلو الأخرى.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="showerHearts()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold shadow-md hover:scale-105 transition">
+                        أمطريني قلوباً 💕
+                    </button>
+                    <button onclick="goToScreen('screen-hub')" class="px-6 py-3 rounded-full bg-white text-pink-700 border border-pink-200 font-bold shadow-sm hover:bg-pink-50 transition">
+                        العودة للمفاجآت 🎁
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. شاشة ألبوم الصور (Polaroid Album) ================= -->
+        <section id="screen-album" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700 mb-2">ألبوم ذكريات كعكات عيد الميلاد 🎂</h2>
+                <p class="text-purple-700/80 text-sm mb-8">اضغطي على أي صورة لتكبيرها ✨</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="polaroid cursor-pointer -rotate-2" onclick="openLightbox('cake2012.jpg', '2012')">
+                        <div class="h-48 rounded-lg bg-gradient-to-br from-pink-200 to-rose-100 flex items-center justify-center overflow-hidden">
+                            <img src="cake2012.jpg" alt="كعكة عيد ميلاد 2012" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-4xl">🎂</span>
+                        </div>
+                        <p class="text-pink-800 font-extrabold text-lg mt-3">2012</p>
+                    </div>
+
+                    <div class="polaroid cursor-pointer rotate-1" onclick="openLightbox('cake2018.jpg', '2018')">
+                        <div class="h-48 rounded-lg bg-gradient-to-br from-purple-200 to-fuchsia-100 flex items-center justify-center overflow-hidden">
+                            <img src="cake2018.jpg" alt="كعكة عيد ميلاد 2018" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-4xl">🎂</span>
+                        </div>
+                        <p class="text-purple-800 font-extrabold text-lg mt-3">2018</p>
+                    </div>
+
+                    <div class="polaroid cursor-pointer -rotate-1" onclick="openLightbox('cake2024.jpg', '2024')">
+                        <div class="h-48 rounded-lg bg-gradient-to-br from-amber-200 to-yellow-100 flex items-center justify-center overflow-hidden">
+                            <img src="cake2024.jpg" alt="كعكة عيد ميلاد 2024" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden text-4xl">🎂</span>
+                        </div>
+                        <p class="text-amber-800 font-extrabold text-lg mt-3">2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. لعبة تفجير البالونات ================= -->
+        <section id="screen-balloons" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-2xl text-center">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-pink-700">فجّري البالونات 🎈</h2>
+                    <div class="flex items-center gap-3">
+                        <span class="px-4 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-sm">النقاط: <span id="balloonScore">0</span></span>
+                        <button onclick="startBalloonGame()" class="px-4 py-1 rounded-full bg-purple-500 text-white text-xs font-bold hover:bg-purple-600 transition">إعادة اللعب 🔄</button>
+                    </div>
+                </div>
+                <p id="balloonCompliment" class="h-8 text-purple-700 font-bold text-sm sm:text-base mb-2">اضغطي على البالونات لترين ما بداخلها!</p>
+
+                <!-- ساحة ظهور البالونات -->
+                <div id="balloonArena" class="relative w-full h-80 sm:h-96 rounded-2xl bg-gradient-to-b from-sky-100/80 to-pink-100/60 border border-white overflow-hidden">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. بطاقات الحظ والأمنيات (6 بطاقات قابلة للقلب) ================= -->
+        <section id="screen-cards" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700 mb-2">بطاقات الحظ والأمنيات 🎴</h2>
+                <p class="text-purple-700/80 text-sm mb-8">اضغطي على أي بطاقة لتقلبيها وتكتشفي هديتك الرقمية!</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">🎁</span><span class="font-bold text-sm">بطاقة 1</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">😂</span><p class="font-bold text-sm">كوبون ضحكة ما توقف</p></div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">✨</span><span class="font-bold text-sm">بطاقة 2</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">🤲</span><p class="font-bold text-sm">دعوة من القلب بالتوفيق</p></div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">🎀</span><span class="font-bold text-sm">بطاقة 3</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">💐</span><p class="font-bold text-sm">باقة ورد رقمية</p></div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">💫</span><span class="font-bold text-sm">بطاقة 4</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">🎵</span><p class="font-bold text-sm">أغنية تروق مزاجك</p></div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">🌸</span><span class="font-bold text-sm">بطاقة 5</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">✨</span><p class="font-bold text-sm">سنة جديدة بدون توتر</p></div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped'); playClickSound();">
+                        <div class="flip-card-inner">
+                            <div class="flip-front"><span class="text-4xl mb-2">🌟</span><span class="font-bold text-sm">بطاقة 6</span></div>
+                            <div class="flip-back"><span class="text-3xl mb-2">🌟</span><p class="font-bold text-sm">أمنية تتحقق قريباً</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. شاشة كيكة العيد وإطفاء الشموع (دلع: توته) ================= -->
+        <section id="screen-cake" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 w-full max-w-lg text-center">
+                <h2 id="wishHeading" class="text-2xl sm:text-3xl font-extrabold text-pink-700 mb-2">تمنّي أمنية يا توته وأطفئي الشموع 🕯️</h2>
+                <p id="wishSub" class="text-purple-700/80 text-sm mb-8">اضغطي على الزر بالأسفل أو على كل شمعة لإطفائها!</p>
+
+                <div class="cake-container my-6">
+                    <div class="candle candle-1" onclick="blowSingleCandle(1)">
+                        <div class="flame" id="flame1"></div>
+                        <div class="smoke" id="smoke1"></div>
+                    </div>
+                    <div class="candle candle-2" onclick="blowSingleCandle(2)">
+                        <div class="flame" id="flame2"></div>
+                        <div class="smoke" id="smoke2"></div>
+                    </div>
+                    <div class="candle candle-3" onclick="blowSingleCandle(3)">
+                        <div class="flame" id="flame3"></div>
+                        <div class="smoke" id="smoke3"></div>
+                    </div>
+                    <div class="cake-top-layer"><div class="frosting"></div></div>
+                    <div class="cake-base"><div class="frosting"></div></div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mt-6">
+                    <button id="blowBtn" onclick="blowAllCandles()" class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-500 to-amber-500 text-white font-extrabold text-lg shadow-lg hover:scale-105 transition">
+                        أطفئي الشموع 💨
+                    </button>
+                    <button id="relightBtn" onclick="relightCandles()" class="hidden px-6 py-3 rounded-full bg-white text-pink-700 border-2 border-pink-300 font-bold shadow-sm hover:bg-pink-50 transition">
+                        أشعليها من جديد 🔥
+                    </button>
+                </div>
+
+                <div id="finalWishMsg" class="hidden mt-6 p-4 rounded-2xl bg-pink-100/80 border border-pink-300">
+                    <p class="font-amiri text-2xl sm:text-3xl text-pink-700 mb-1">🎉 كل عام وأنتِ بخير يا توته! 🎉</p>
+                    <p class="text-purple-800 text-sm">سنة جديدة كلها سعادة ونجاح وراحة بال ✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. عداد العمر المباشر (منذ 19 ديسمبر 2007) ================= -->
+        <section id="screen-counter" class="screen flex-col items-center justify-center w-full">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 w-full max-w-2xl text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700 mb-2">عدّاد حياتك المباشر ⏳</h2>
+                <p class="text-purple-700/80 text-sm mb-8">الوقت الجميل الذي مرّ منذ 19 ديسمبر 2007</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" dir="ltr">
+                    <div class="bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                        <div id="ageYears" class="text-3xl font-extrabold text-pink-600">0</div>
+                        <div class="text-xs font-bold text-purple-700 mt-1">سنة</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                        <div id="ageDays" class="text-3xl font-extrabold text-purple-600">0</div>
+                        <div class="text-xs font-bold text-purple-700 mt-1">يوم</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                        <div id="ageHours" class="text-3xl font-extrabold text-amber-500">0</div>
+                        <div class="text-xs font-bold text-purple-700 mt-1">ساعة</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                        <div id="ageMinutes" class="text-3xl font-extrabold text-rose-500">0</div>
+                        <div class="text-xs font-bold text-purple-700 mt-1">دقيقة</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-white/80 rounded-2xl p-4 shadow-sm border border-pink-100">
+                        <div id="ageSeconds" class="text-3xl font-extrabold text-sky-500">0</div>
+                        <div class="text-xs font-bold text-purple-700 mt-1">ثانية</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تكبير الصور (Lightbox Modal) -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-white p-4 rounded-2xl max-w-md w-full text-center shadow-2xl transform scale-100 transition">
+            <img id="lightboxImg" src="" alt="صورة مكبرة" class="w-full max-h-80 object-cover rounded-xl mb-3" onerror="this.style.display='none';">
+            <p id="lightboxCaption" class="text-pink-800 font-bold text-lg mb-3"></p>
+            <button onclick="closeLightbox()" class="px-6 py-2 rounded-full bg-pink-500 text-white font-bold text-sm">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== مؤثرات صوتية ناعمة باستخدام Web Audio API (بدون ملفات خارجية) =====
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            return audioCtx;
+        }
+        function playClickSound() {
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.07);
+            } catch (e) {}
+        }
+        function playChimeSound() {
+            try {
+                const ctx = getAudioCtx();
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.1);
+                    gain.gain.setValueAtTime(0.09, ctx.currentTime + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.1);
+                    osc.stop(ctx.currentTime + i * 0.1 + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        // ===== إنشاء الجزيئات والقلوب العائمة في الخلفية =====
+        function createFloatingBg() {
+            const container = document.getElementById('floatingBg');
+            const emojis = ['✨', '💕', '🌸', '🎀', '⭐', '🎈'];
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('div');
+                el.className = 'float-item';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${Math.random() * 16 + 14}px`;
+                el.style.setProperty('--duration', `${Math.random() * 10 + 10}s`);
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+        createFloatingBg();
+
+        // ===== التحكم في الموسيقى (song.mp3) =====
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicText = document.getElementById('musicText');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.add('paused');
+                musicText.textContent = 'تشغيل الموسيقى';
+                isPlaying = false;
+            } else {
+                bgMusic.play().then(() => {
+                    musicBtn.classList.remove('paused');
+                    musicText.textContent = 'إيقاف الموسيقى';
+                    isPlaying = true;
+                }).catch(() => {
+                    musicText.textContent = 'ملف song.mp3 غير موجود';
+                });
+            }
+        }
+
+        // ===== التنقل بين الشاشات =====
+        let balloonInterval = null;
+        function goToScreen(screenId) {
+            playClickSound();
+            if (balloonInterval && screenId !== 'screen-balloons') {
+                clearInterval(balloonInterval);
+                balloonInterval = null;
+            }
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(screenId);
+            target.classList.add('active');
+
+            const backBtn = document.getElementById('backHomeBtn');
+            const lockBtn = document.getElementById('lockSiteBtn');
+            if (screenId === 'screen-lock') {
+                backBtn.classList.add('hidden');
+                lockBtn.classList.add('hidden');
+            } else if (screenId === 'screen-hub') {
+                backBtn.classList.add('hidden');
+                lockBtn.classList.remove('hidden');
+            } else {
+                backBtn.classList.remove('hidden');
+                lockBtn.classList.remove('hidden');
+            }
+        }
+
+        // ===== قفل الموقع والعودة لشاشة البداية =====
+        function lockSite() {
+            playClickSound();
+            currentPin = '';
+            updatePinDots();
+            document.getElementById('pinError').textContent = '';
+            goToScreen('screen-lock');
+        }
+
+        // ===== 1. شاشة القفل (رمز الدخول: 2007) =====
+        let currentPin = '';
+        const correctPin = '2007';
+
+        function toggleHint() {
+            document.getElementById('hintText').classList.toggle('hidden');
+        }
+
+        function updatePinDots() {
+            const dots = document.getElementById('pinDots').children;
+            for (let i = 0; i < 4; i++) {
+                if (i < currentPin.length) {
+                    dots[i].classList.add('bg-pink-500', 'scale-110');
+                } else {
+                    dots[i].classList.remove('bg-pink-500', 'scale-110');
+                }
+            }
+        }
+
+        function enterPin(num) {
+            playClickSound();
+            if (currentPin.length < 4) {
+                currentPin += num;
+                updatePinDots();
+                document.getElementById('pinError').textContent = '';
+
+                if (currentPin.length === 4) {
+                    if (currentPin === correctPin) {
+                        playChimeSound();
+                        confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                        setTimeout(() => goToScreen('screen-hub'), 550);
+                    } else {
+                        const dotsContainer = document.getElementById('pinDots');
+                        dotsContainer.classList.add('shake');
+                        document.getElementById('pinError').textContent = 'الرمز غير صحيح! جربي التلميح 🎀';
+                        setTimeout(() => {
+                            dotsContainer.classList.remove('shake');
+                            currentPin = '';
+                            updatePinDots();
+                        }, 600);
+                    }
+                }
+            }
+        }
+
+        function deletePin() {
+            playClickSound();
+            currentPin = currentPin.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            playClickSound();
+            currentPin = '';
+            updatePinDots();
+        }
+
+        // ===== 3. تحدي نعم / لا التفاعلي (توتو) =====
+        let noCount = 0;
+        let yesScale = 1;
+        let questionStep = 1;
+        const noTexts = ['لا تحاولي 😂', 'متأكدة؟', 'الزر الثاني أحلى', 'يا عنيدة!', 'ما في غير نعم 💕'];
+
+        function moveNoButton() {
+            playClickSound();
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const msg = document.getElementById('noMessage');
+
+            noBtn.textContent = noTexts[noCount % noTexts.length];
+            msg.textContent = noTexts[noCount % noTexts.length];
+            noCount++;
+
+            yesScale = Math.min(yesScale + 0.18, 1.9);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            const rx = (Math.random() - 0.5) * 160;
+            const ry = (Math.random() - 0.5) * 90;
+            noBtn.style.transform = `translate(${rx}px, ${ry}px)`;
+        }
+
+        function handleYesClick() {
+            playChimeSound();
+            confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+            if (questionStep === 1) {
+                questionStep = 2;
+                noCount = 0;
+                yesScale = 1;
+                document.getElementById('yesBtn').style.transform = 'scale(1)';
+                document.getElementById('noBtn').style.transform = 'translate(0,0)';
+                document.getElementById('noBtn').textContent = 'لا 🙄';
+                document.getElementById('noMessage').textContent = '';
+                document.getElementById('yesNoQuestion').textContent = 'أكيد إنك أحلى وألطف بنت اليوم؟ 🌸';
+                document.getElementById('yesNoSub').textContent = 'جاوبي بصراحة يا توتو!';
+            } else {
+                questionStep = 1;
+                document.getElementById('noMessage').textContent = 'يسعد قلبك! هيا نرجع لباقي المفاجآت 🎉';
+                setTimeout(() => {
+                    document.getElementById('yesNoQuestion').textContent = 'يا توتو، مستعدة تشوفي مفاجأتك الحلوة؟';
+                    document.getElementById('noMessage').textContent = '';
+                    goToScreen('screen-hub');
+                }, 1300);
+            }
+        }
+
+        // ===== 4. ظرف الرسالة ومطر القلوب =====
+        function openEnvelope() {
+            playChimeSound();
+            document.getElementById('envelopeAnim').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('envelopeBox').classList.add('hidden');
+                document.getElementById('letterContent').classList.remove('hidden');
+                confetti({ particleCount: 60, spread: 60, origin: { y: 0.5 } });
+            }, 600);
+        }
+
+        function showerHearts() {
+            playChimeSound();
+            confetti({
+                particleCount: 45,
+                spread: 80,
+                origin: { y: 0.4 },
+                colors: ['#f472b6', '#ec4899', '#fb7185', '#fde047']
+            });
+        }
+
+        // ===== 5. تكبير الصور (Lightbox) =====
+        function openLightbox(src, caption) {
+            playClickSound();
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            img.style.display = 'block';
+            document.getElementById('lightboxCaption').textContent = caption;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // ===== 6. لعبة تفجير البالونات =====
+        let balloonScore = 0;
+        const compliments = [
+            'ضحكتك تجنن ✨',
+            'ذوقك راقي 💫',
+            'طاقتك إيجابية 🌸',
+            'قلبك طيب 🤍',
+            'تستاهلي كل خير 🎀',
+            'وجودك يفرّح 🎈'
+        ];
+        const balloonColors = ['#f472b6', '#c084fc', '#fbbf24', '#38bdf8', '#fb7185', '#34d399'];
+
+        function startBalloonGame() {
+            goToScreen('screen-balloons');
+            balloonScore = 0;
+            document.getElementById('balloonScore').textContent = '0';
+            document.getElementById('balloonCompliment').textContent = 'اضغطي على البالونات لترين ما بداخلها!';
+            const arena = document.getElementById('balloonArena');
+            arena.innerHTML = '';
+
+            if (balloonInterval) clearInterval(balloonInterval);
+            spawnBalloon();
+            balloonInterval = setInterval(spawnBalloon, 950);
+        }
+
+        function spawnBalloon() {
+            const arena = document.getElementById('balloonArena');
+            if (!arena) return;
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.textContent = '✨';
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            b.style.background = `radial-gradient(circle at 30% 30%, #fff 5%, ${color} 60%)`;
+            b.style.left = `${Math.random() * 82 + 4}%`;
+            b.style.setProperty('--speed', `${Math.random() * 3 + 5.5}s`);
+
+            b.onclick = () => {
+                playClickSound();
+                balloonScore++;
+                document.getElementById('balloonScore').textContent = balloonScore;
+                const msg = compliments[Math.floor(Math.random() * compliments.length)];
+                document.getElementById('balloonCompliment').textContent = msg;
+                b.remove();
+            };
+
+            arena.appendChild(b);
+            setTimeout(() => { if (b.parentNode) b.remove(); }, 8500);
+        }
+
+        // ===== 8. كيكة العيد وإطفاء الشموع (توته) =====
+        let candleStates = [true, true, true];
+
+        function blowSingleCandle(num) {
+            if (!candleStates[num - 1]) return;
+            candleStates[num - 1] = false;
+            playClickSound();
+            document.getElementById(`flame${num}`).classList.add('off');
+            const smoke = document.getElementById(`smoke${num}`);
+            smoke.classList.remove('puff');
+            void smoke.offsetWidth;
+            smoke.classList.add('puff');
+
+            if (candleStates.every(s => !s)) {
+                finishCandles();
+            }
+        }
+
+        function blowAllCandles() {
+            [1, 2, 3].forEach(n => blowSingleCandle(n));
+        }
+
+        function finishCandles() {
+            playChimeSound();
+            document.getElementById('blowBtn').classList.add('hidden');
+            document.getElementById('relightBtn').classList.remove('hidden');
+            document.getElementById('wishHeading').textContent = 'تحققت أمنيتك إن شاء الله! ✨';
+            document.getElementById('finalWishMsg').classList.remove('hidden');
+            confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+        }
+
+        function relightCandles() {
+            playClickSound();
+            candleStates = [true, true, true];
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`flame${n}`).classList.remove('off');
+            });
+            document.getElementById('blowBtn').classList.remove('hidden');
+            document.getElementById('relightBtn').classList.add('hidden');
+            document.getElementById('wishHeading').textContent = 'تمنّي أمنية يا توته وأطفئي الشموع 🕯️';
+            document.getElementById('finalWishMsg').classList.add('hidden');
+        }
+
+        // ===== 9. عداد العمر المباشر منذ 19 ديسمبر 2007 =====
+        const birthDate = new Date(2007, 11, 19, 0, 0, 0);
+        function updateAgeCounter() {
+            const now = new Date();
+            let years = now.getFullYear() - birthDate.getFullYear();
+            const m = now.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
+                years--;
+            }
+
+            const lastBirthday = new Date(now.getFullYear(), 11, 19, 0, 0, 0);
+            if (now < lastBirthday) lastBirthday.setFullYear(now.getFullYear() - 1);
+
+            const diff = now - lastBirthday;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('ageYears').textContent = years;
+            document.getElementById('ageDays').textContent = days;
+            document.getElementById('ageHours').textContent = hours;
+            document.getElementById('ageMinutes').textContent = minutes;
+            document.getElementById('ageSeconds').textContent = seconds;
+        }
+        setInterval(updateAgeCounter, 1000);
+        updateAgeCounter();
+    </script>
+</body>
+</html>
